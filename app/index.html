@@ -111,10 +111,21 @@ nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:14px
 nav button:hover{background:var(--alt)}nav button b{font-size:18px}
 main{max-width:1040px;margin:0 0 0 208px;padding:20px 40px 48px}
 .grid{grid-template-columns:repeat(3,1fr);gap:14px}.grid .hero{grid-column:1/-1}
-.two{gap:12px}#toast{left:calc(50% + 104px)}
-h1{font-size:30px}
+#toast{left:calc(50% + 104px)}h1{font-size:30px}
 }
-@media(min-width:1500px){main{margin:0 auto;padding-left:248px;max-width:1288px;padding-right:40px}}
+@media(min-width:1100px){
+main{max-width:none;margin:0 0 0 208px;padding:20px 32px 48px}
+.dkh{margin-bottom:6px}
+.dkc{display:flex;gap:20px;align-items:flex-start}.dkcol{flex:1;min-width:0}
+.pn{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 20px 18px;margin:0 0 20px;box-shadow:0 2px 10px #0b3d2e0d}
+.pn.wd{margin-bottom:20px;background:none;border:0;box-shadow:none;padding:0}
+.pn h2{margin-top:14px;break-after:avoid}.pn .row,.pn .card{break-inside:avoid}
+.pn .row{background:var(--bg);box-shadow:none}
+.pn.wd .grid{grid-template-columns:repeat(4,1fr)}.pn.wd .grid .hero{grid-column:span 2}
+.pn .grid{grid-template-columns:1fr 1fr}
+.pn.wd .row{background:var(--card)}
+}
+@media(min-width:1500px){main{padding-left:248px;padding-right:48px}}
 </style></head><body><main id="app"></main><noscript><p style="padding:24px;font-family:sans-serif">Buget PFA are nevoie de JavaScript activat în browser ca să funcționeze.</p></noscript><nav id="nav"></nav><div id="mdl" hidden></div><div id="toast"></div>
 <script>
 const MN=["Ian","Feb","Mar","Apr","Mai","Iun","Iul","Aug","Sep","Oct","Noi","Dec"],NOW=new Date(),Y0=NOW.getFullYear(),TODAY=NOW.toISOString().slice(0,10);
@@ -408,7 +419,28 @@ const SV={"📊":'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',"💰":'<rect x
 function swapIcons(){
 document.querySelectorAll(".card i,nav b,.ic").forEach(e=>{const k=e.textContent.replace(/\uFE0F/g,"").trim();const kk=Object.keys(SV).find(x=>x.replace(/\uFE0F/g,"")===k);if(kk)e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SV[kk]+'</svg>'});
 document.querySelectorAll(".card small").forEach(e=>{if(/^(Rămas|Buget rămas)/.test(e.textContent.trim()))e.parentElement.classList.add("hero")})}
-function render(keep){render0(keep);swapIcons()}
+const DKQ=window.matchMedia("(min-width:1100px)");
+function dk(){try{
+const w=document.querySelector("#app .in");if(!DKQ.matches||!w||!M.prof||(M.pin&&!UNL))return;
+const ch=[...w.children];if(!ch.some(e=>e.tagName==="H1"))return;
+const ae=document.activeElement,sel=ae&&w.contains(ae)&&ae.setSelectionRange?[ae.selectionStart,ae.selectionEnd]:null;
+let hi=ch.findIndex(e=>e.tagName==="H1");if(ch[hi+1]&&ch[hi+1].classList.contains("sub"))hi++;
+const hd=ch.slice(0,hi+1),rest=ch.slice(hi+1),groups=[];let cur=[];
+rest.forEach(e=>{if(e.tagName==="H2"&&cur.length){groups.push(cur);cur=[]}cur.push(e)});if(cur.length)groups.push(cur);
+const H=document.createElement("div");H.className="dkh";hd.forEach(e=>H.appendChild(e));
+const B=document.createElement("div");B.className="dkb";
+const N=innerWidth>=1700?3:2;let cols=null;
+w.innerHTML="";w.appendChild(H);w.appendChild(B);
+groups.forEach(g=>{const p=document.createElement("section");p.className="pn";
+const wide=g.some(e=>e.classList&&(e.classList.contains("grid")||e.classList.contains("hero")))&&!g.some(e=>e.tagName==="H2");
+if(wide)p.classList.add("wd");g.forEach(e=>p.appendChild(e));
+if(wide){cols=null;B.appendChild(p);return}
+if(!cols){const r=document.createElement("div");r.className="dkc";cols=[];for(let i=0;i<N;i++){const c=document.createElement("div");c.className="dkcol";r.appendChild(c);cols.push(c)}B.appendChild(r)}
+let m=cols[0];cols.forEach(c=>{if(c.offsetHeight<m.offsetHeight)m=c});m.appendChild(p)});
+if(ae&&ae!==document.body&&w.contains(ae)){ae.focus();if(sel)try{ae.setSelectionRange(sel[0],sel[1])}catch(e){}}
+}catch(e){}}
+if(DKQ.addEventListener)DKQ.addEventListener("change",()=>render());
+function render(keep){render0(keep);swapIcons();dk()}
 function render0(keep){
 if(M.pin&&!UNL){$("nav").innerHTML="";$("app").innerHTML=`<div class="in"><h1>Buget</h1><div class="sub">Introdu PIN-ul.</div><input id="lp" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" onkeydown="if(event.key==='Enter')unlock()"><button class="w" onclick="unlock()">Deblochează</button></div>`;return}
 if(!M.prof){$("nav").innerHTML="";$("app").innerHTML=`<div class="in"><h1>Bun venit</h1><div class="sub">Alege cum vrei să folosești aplicația. Poți comuta oricând, iar datele celor două profiluri rămân complet separate.</div><div class="pick"><div class="card" onclick="sw('pf')"><i>👤</i><b>Persoană fizică</b><div class="sub">Buget personal, regula 50/30/20, obiective de economisire.</div></div><div class="card c" onclick="sw('pj')"><i>🏢</i><b>Persoană juridică (PFA / SRL)</b><div class="sub">Facturi, cheltuieli deductibile, taxe de pus deoparte.</div></div></div></div><div class="foot" style="text-align:center;margin-top:20px">Continuând, ești de acord cu <a href="/termeni" target="_blank" rel="noopener">Termenii și condițiile</a> și <a href="/confidentialitate" target="_blank" rel="noopener">Politica de confidențialitate</a>. Datele tale rămân pe acest dispozitiv.</div>`;return}
