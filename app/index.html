@@ -125,7 +125,7 @@ main{max-width:none;margin:0 0 0 208px;padding:20px 32px 48px}
 .pn .grid{grid-template-columns:1fr 1fr}
 .pn.wd .row{background:var(--card)}
 }
-@media(min-width:1500px){main{padding-left:248px;padding-right:48px}}
+@media(min-width:1100px){main>*{max-width:1240px;margin-left:auto!important;margin-right:auto!important}}
 </style></head><body><main id="app"></main><noscript><p style="padding:24px;font-family:sans-serif">Buget PFA are nevoie de JavaScript activat în browser ca să funcționeze.</p></noscript><nav id="nav"></nav><div id="mdl" hidden></div><div id="toast"></div>
 <script>
 const MN=["Ian","Feb","Mar","Apr","Mai","Iun","Iul","Aug","Sep","Oct","Noi","Dec"],NOW=new Date(),Y0=NOW.getFullYear(),TODAY=NOW.toISOString().slice(0,10);
@@ -429,7 +429,7 @@ const hd=ch.slice(0,hi+1),rest=ch.slice(hi+1),groups=[];let cur=[];
 rest.forEach(e=>{if(e.tagName==="H2"&&cur.length){groups.push(cur);cur=[]}cur.push(e)});if(cur.length)groups.push(cur);
 const H=document.createElement("div");H.className="dkh";hd.forEach(e=>H.appendChild(e));
 const B=document.createElement("div");B.className="dkb";
-const N=innerWidth>=1700?3:2;let cols=null;
+const N=2;let cols=null;
 w.innerHTML="";w.appendChild(H);w.appendChild(B);
 groups.forEach(g=>{const p=document.createElement("section");p.className="pn";
 const wide=g.some(e=>e.classList&&(e.classList.contains("grid")||e.classList.contains("hero")))&&!g.some(e=>e.tagName==="H2");
