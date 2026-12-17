@@ -30,6 +30,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 .tb{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}.tb th,.tb td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}.tb th{background:var(--alt)}code{background:var(--alt);padding:2px 6px;border-radius:6px;font-size:.9em}
 mark.todo{background:#fde68a;color:#78350f;padding:1px 6px;border-radius:6px;font-weight:600}
 :focus-visible{outline:3px solid #0F5A43;outline-offset:2px}
+@media(max-width:520px){.hd nav{gap:8px}.hd .btn.sm{padding:9px 11px;font-size:13px}.hd .op{display:none}}
 @media(max-width:860px){.hg{grid-template-columns:1fr}.hv{min-height:0;margin-top:12px}.fgrid{grid-template-columns:1fr 1fr}.shots,.steps{grid-template-columns:1fr}.two2{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.hd nav a:not(.btn){display:none}.shots .ph{max-width:300px}}
 @media(max-width:520px){.fgrid{grid-template-columns:1fr}.hv .p1,.hv .p2{width:58%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
