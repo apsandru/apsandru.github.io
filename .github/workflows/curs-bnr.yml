@@ -39,9 +39,9 @@ jobs:
           PY
       - name: Salvează dacă s-a schimbat
         run: |
-          git diff --quiet && exit 0
+          git add app/curs.json
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/curs.json
           git commit -m "Curs BNR $(python3 -c 'import json;print(json.load(open("app/curs.json"))["date"])')"
           git push
