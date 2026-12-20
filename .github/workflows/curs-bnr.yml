@@ -1,0 +1,34 @@
+name: Curs BNR
+on:
+  schedule:
+    - cron: "17 11,14 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  curs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarcă cursul BNR
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, xml.etree.ElementTree as ET
+          x = urllib.request.urlopen("https://www.bnr.ro/nbrfxrates.xml", timeout=30).read()
+          ns = {"b": "http://www.bnr.ro/xsd"}
+          cube = ET.fromstring(x).find(".//b:Cube", ns)
+          r = {}
+          for e in cube.findall("b:Rate", ns):
+              r[e.get("currency")] = round(float(e.text) / int(e.get("multiplier", "1")), 4)
+          o = {"src": "BNR", "date": cube.get("date"), "EUR": r["EUR"], "USD": r["USD"]}
+          json.dump(o, open("app/curs.json", "w"))
+          print(o)
+          PY
+      - name: Salvează dacă s-a schimbat
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/curs.json
+          git commit -m "Curs BNR $(python3 -c 'import json;print(json.load(open("app/curs.json"))["date"])')"
+          git push
