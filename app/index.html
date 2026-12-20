@@ -133,7 +133,8 @@ main{max-width:none;margin:0 0 0 208px;padding:20px 32px 48px}
 }
 @media(min-width:1100px){main>*{max-width:1240px;margin-left:auto!important;margin-right:auto!important}}
 .ic.ins{width:auto;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}.ic.ins span{display:none}@media(min-width:760px){.ic.ins span{display:inline}}
-</style></head><body><main id="app"></main><noscript><p style="padding:24px;font-family:sans-serif">DualBudget are nevoie de JavaScript activat în browser ca să funcționeze.</p></noscript><nav id="nav"></nav><div id="mdl" hidden></div><div id="toast"></div>
+
+button{min-height:40px}nav button{min-height:44px}</style></head><body><main id="app"></main><noscript><p style="padding:24px;font-family:sans-serif">DualBudget are nevoie de JavaScript activat în browser ca să funcționeze.</p></noscript><nav id="nav"></nav><div id="mdl" hidden></div><div id="toast"></div>
 <script>
 const MN=["Ian","Feb","Mar","Apr","Mai","Iun","Iul","Aug","Sep","Oct","Noi","Dec"],NOW=new Date(),Y0=NOW.getFullYear(),TODAY=NOW.toISOString().slice(0,10);
 const $=i=>document.getElementById(i),SYM={RON:"lei",EUR:"€",USD:"$"},CURS=["RON","EUR","USD"],cur=v=>v.cur||"RON",dc=()=>M.cur==="ALL"?"RON":M.cur,rt=c=>c==="RON"?1:(+M.rt[c]||1),fm=(n,c)=>{c=c||dc();return(+n||0).toLocaleString("ro-RO",{maximumFractionDigits:c==="RON"?0:2})+" "+SYM[c]},lei=(n,c)=>M.hide?"••••":fm(n,c),Lw=(p,k)=>DB[p][k].filter(v=>M.cur==="ALL"||cur(v)===M.cur).map(v=>M.cur==="ALL"&&cur(v)!=="RON"?Object.assign({},v,{amt:v.amt*(v.fx||rt(cur(v)))}):v),uid=()=>Date.now()+Math.random(),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
@@ -482,7 +483,8 @@ let m=cols[0];cols.forEach(c=>{if(c.offsetHeight<m.offsetHeight)m=c});m.appendCh
 if(ae&&ae!==document.body&&w.contains(ae)){ae.focus();if(sel)try{ae.setSelectionRange(sel[0],sel[1])}catch(e){}}
 }catch(e){}}
 if(DKQ.addEventListener)DKQ.addEventListener("change",()=>render());
-function render(keep){render0(keep);swapIcons();dk()}
+function render(keep){render0(keep);swapIcons();dk();a11y()}
+function a11y(){document.querySelectorAll("input,select,textarea").forEach(e=>{if(e.type==="hidden"||e.labels&&e.labels.length||e.getAttribute("aria-label"))return;let t=e.placeholder,p=e.previousElementSibling;if(!t&&p&&p.tagName==="LABEL")t=p.textContent;if(!t){const c=e.closest(".two")||e.parentElement,q=c&&c.previousElementSibling;if(q&&/^(LABEL|H2|H3)$/.test(q.tagName))t=q.textContent}if(!t&&e.tagName==="SELECT")t=e.options[0]&&e.options[0].value==="1"?"Luna":"Frecvență";if(!t&&e.value&&e.type!=="number")t="Nume";if(t)e.setAttribute("aria-label",t.trim())})}
 function render0(keep){
 if(M.pin&&!UNL){$("nav").innerHTML="";$("app").innerHTML=`<div class="in"><h1>Buget</h1><div class="sub">Introdu PIN-ul.</div><input id="lp" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" onkeydown="if(event.key==='Enter')unlock()"><button class="w" onclick="unlock()">Deblochează</button></div>`;return}
 if(!M.prof){$("nav").innerHTML="";$("app").innerHTML=`<div class="in"><h1>Bun venit</h1><div class="sub">Alege cum vrei să folosești aplicația. Poți comuta oricând, iar datele celor două profiluri rămân complet separate.</div><div class="pick"><div class="card" onclick="sw('pf')"><i>👤</i><b>Persoană fizică</b><div class="sub">Buget personal, regula 50/30/20, obiective de economisire.</div></div><div class="card c" onclick="sw('pj')"><i>🏢</i><b>Persoană juridică (PFA / SRL)</b><div class="sub">Facturi, cheltuieli deductibile, taxe de pus deoparte.</div></div></div></div><div class="foot" style="text-align:center;margin-top:20px">Continuând, ești de acord cu <a href="/termeni" target="_blank" rel="noopener">Termenii și condițiile</a> și <a href="/confidentialitate" target="_blank" rel="noopener">Politica de confidențialitate</a>. Datele tale rămân pe acest dispozitiv.</div>`;return}
